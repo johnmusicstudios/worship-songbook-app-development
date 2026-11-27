@@ -243,14 +243,16 @@ export function SongViewer({ song, collections, memberOf, context }: Props) {
               type="button"
               role="radio"
               aria-checked={accidental === a}
-              aria-label={a === 'sharp' ? 'Sharps' : 'Flats'}
               onClick={() => setAccidental(a)}
               className={cn(
-                'h-8 w-9 rounded-md text-base text-muted-foreground',
+                'h-8 rounded-md px-2.5 text-sm text-muted-foreground',
                 accidental === a && 'bg-card font-semibold text-foreground shadow-sm',
               )}
             >
-              {a === 'sharp' ? '♯' : '♭'}
+              <span className="font-symbols" aria-hidden>
+                {a === 'sharp' ? '♯' : '♭'}
+              </span>{' '}
+              {a === 'sharp' ? 'Sharp' : 'Flat'}
             </button>
           ))}
         </div>

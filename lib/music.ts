@@ -42,8 +42,11 @@ export function transposeNote(note: string, steps: number, accidental: Accidenta
 
 const CHORD_RE = /^([A-G](?:#|b)?)([^/\s]*)(?:\/([A-G](?:#|b)?))?$/
 
+const STRICT_CHORD_RE =
+  /^[A-G](?:#|b)?(?:maj|min|m|M|dim|aug|sus|add|no|alt|\+|-|°|ø|#|b|\d|\(|\)|,)*(?:\/[A-G](?:#|b)?)?$/
+
 export function isChord(token: string) {
-  return CHORD_RE.test(token)
+  return STRICT_CHORD_RE.test(token)
 }
 
 export function transposeChord(chord: string, steps: number, accidental: Accidental) {
